@@ -2,514 +2,323 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0819">
     <title>Sayori Website</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #0b0819;
+            --surface: rgba(255, 255, 255, 0.055);
+            --surface-strong: rgba(255, 255, 255, 0.09);
+            --border: rgba(255, 255, 255, 0.12);
+            --text: #ffffff;
+            --muted: #b0aac4;
+            --purple: #a071f5;
+            --violet: #7c3aed;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
-            background: #0b0819; 
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            padding: 20px 20px 120px 20px; 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             min-height: 100vh;
             overflow-x: hidden;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.24), transparent 28rem),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.15), transparent 25rem),
+                var(--bg);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            padding: 18px 16px 110px;
         }
+        a { color: inherit; text-decoration: none; }
 
-        /* ЖИВОЙ РАЗМЫТЫЙ ФОН */
-        .bg-blobs {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-            background: radial-gradient(circle at 50% 50%, #1a1230, #0b0819);
-        }
+        .bg-blobs { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; }
+        .blob-1 { width: 380px; height: 380px; background: #7c3aed; top: -180px; left: -140px; }
+        .blob-2 { width: 320px; height: 320px; background: #ec4899; right: -140px; bottom: 8%; }
 
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.5;
-            animation: floatBlob 15s infinite alternate ease-in-out;
-        }
-
-        .blob-1 { width: 400px; height: 400px; background: #7c3aed; top: -100px; left: -100px; }
-        .blob-2 { width: 350px; height: 350px; background: #3b82f6; bottom: -50px; right: -100px; animation-delay: -5s; }
-        .blob-3 { width: 300px; height: 300px; background: #ec4899; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -10s; opacity: 0.3; }
-
-        @keyframes floatBlob {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -40px) scale(1.2); }
-        }
-
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-
-        .container {
-            width: 100%;
-            max-width: 700px; 
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* ШАПКА */
+        .container { width: min(760px, 100%); margin: 0 auto; }
         header {
-            width: 100%;
+            height: 68px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            margin-bottom: 20px;
             position: sticky;
-            top: 0;
+            top: 12px;
             z-index: 100;
-            background: rgba(11, 8, 25, 0.7);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            margin-top: 10px;
+            margin-bottom: 18px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(11, 8, 25, 0.78);
+            backdrop-filter: blur(18px);
         }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 18px;
-            letter-spacing: -0.5px;
-        }
-        
+        .logo-area { display: flex; align-items: center; gap: 10px; font-weight: 800; }
         .logo-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, #a071f5, #6d28d9);
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 18px;
-            font-weight: 900;
-            color: #fff;
-            box-shadow: 
-                inset 2px 2px 5px rgba(255,255,255,0.5),
-                inset -2px -2px 5px rgba(0,0,0,0.3),
-                0 8px 20px rgba(124, 58, 237, 0.4);
+            width: 42px; height: 42px; display: grid; place-items: center;
+            border-radius: 13px; background: linear-gradient(135deg, #b68af8, #6d28d9);
+            box-shadow: inset 0 1px 5px rgba(255,255,255,.35), 0 8px 20px rgba(124,58,237,.35);
         }
 
-        /* КНОПКИ */
+        .btn-primary, .btn-secondary {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 14px;
+            padding: 12px 18px;
+            border: 1px solid transparent;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .22s ease;
+            cursor: pointer;
+        }
         .btn-primary {
-            background: linear-gradient(135deg, #7c3aed, #a071f5);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 14px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 
-                inset 0 2px 5px rgba(255,255,255,0.4),
-                inset 0 -2px 5px rgba(0,0,0,0.2),
-                0 10px 20px rgba(124, 58, 237, 0.3);
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            background: linear-gradient(135deg, var(--violet), #9f67ef);
+            box-shadow: 0 10px 24px rgba(124,58,237,.28), inset 0 1px 4px rgba(255,255,255,.35);
         }
+        .btn-secondary { background: var(--surface); border-color: var(--border); }
+        .btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); }
+        .btn-primary:hover { box-shadow: 0 14px 30px rgba(124,58,237,.42); }
+        .btn-secondary:hover { background: var(--surface-strong); }
 
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -100%;
-            width: 50%;
-            height: 200%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transform: rotate(25deg);
-            transition: left 0.5s ease;
-        }
-
-        .btn-primary:hover::before { left: 200%; }
-        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px rgba(124, 58, 237, 0.5); }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
-
-        /* СТРАНИЦЫ */
-        .page { display: none; animation: fadeInUp 0.5s ease; }
+        .page { display: none; animation: appear .35s ease; }
         .page.active { display: block; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-        /* ГЛАВНАЯ */
-        .hero-section { text-align: center; padding: 20px 0 30px 0; }
+        .hero-section { text-align: center; padding: 44px 12px 32px; }
+        .hero-title { max-width: 620px; margin: 0 auto 16px; font-size: clamp(34px, 8vw, 58px); line-height: 1.04; letter-spacing: -2px; }
+        .hero-desc { max-width: 560px; margin: 0 auto 28px; color: var(--muted); line-height: 1.7; }
+        .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 
-        .hero-title {
-            font-size: clamp(32px, 6vw, 48px);
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 15px;
-            background: linear-gradient(90deg, #fff, #d1a4ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-desc {
-            color: #b0aac4;
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-
-        /* Карточки новостей */
-        .news-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 20px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            margin-bottom: 15px;
-            text-align: center;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-        }
-
-        .news-card:hover { border-color: #a071f5; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(124, 58, 237, 0.2); }
-
-        /* Соцсети */
-        .social-row { display: flex; gap: 12px; margin-top: 20px; }
-        .social-btn {
-            flex: 1;
-            border-radius: 16px;
-            padding: 14px;
-            font-weight: 700;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .sb-tg { background: linear-gradient(135deg, #3f8efc, #1a6dc4); color: #fff; box-shadow: 0 8px 20px rgba(63, 142, 252, 0.3); }
-        .sb-yt { background: linear-gradient(135deg, #ff4d4d, #cc0000); color: #fff; box-shadow: 0 8px 20px rgba(255, 77, 77, 0.3); }
-        .sb-tg:hover, .sb-yt:hover { transform: translateY(-3px) scale(1.02); }
-
-        /* Видео */
-        .video-block { margin-top: 30px; }
-        .video-card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .video-card:hover { transform: scale(1.02); border-color: #a071f5; box-shadow: 0 20px 40px rgba(124,58,237,0.3); }
-        .video-thumb { width: 100%; display: block; }
-        .video-caption { padding: 15px; font-weight: 700; text-align: center; }
-
-        /* ПРОГРАММЫ */
-        .section-title {
-            font-size: 28px;
-            font-weight: 800;
-            text-align: center;
-            margin: 30px 0 20px 0;
-            background: linear-gradient(180deg, #fff, #d1a4ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
+        .section-title { margin: 20px 0 22px; text-align: center; font-size: clamp(26px, 6vw, 36px); letter-spacing: -.8px; }
+        .apps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .app-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            padding: 25px;
-            text-align: center;
-            transition: all 0.4s ease;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .app-card:hover { transform: translateY(-10px); border-color: #a071f5; box-shadow: 0 25px 50px rgba(124,58,237,0.3); }
-
-        /* ОБЛОЖКА MEDIACLOUD (автоматически берется из репозитория) */
-        .app-image {
-            width: 100%;
-            height: auto;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            border: 2px solid rgba(160, 113, 245, 0.3);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
-        }
-
-        .app-card h4 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
-        .app-card p { color: #b0aac4; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
-
-        .app-buttons { display: flex; flex-direction: column; gap: 10px; }
-
-        /* ОБНОВЛЕНИЯ (АККОРДЕОН) */
-        .accordion-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
-        .accord-item {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-        .accord-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; }
-        .plus { 
-            background: rgba(160,113,245,0.2);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 20px;
-            color: #a071f5;
-            box-shadow: inset 0 2px 5px rgba(255,255,255,0.2);
+            min-height: 100%;
+            flex-direction: column;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 16px 40px rgba(0,0,0,.18);
+            transition: .25s ease;
         }
-        .accord-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0 20px; background: rgba(0,0,0,0.2); border-top: 1px solid transparent; }
-        .accord-body.active { max-height: 400px; padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
-        .accord-body ul { display: flex; flex-direction: column; gap: 10px; }
-        .accord-body li { font-size: 14px; color: #e5e0f5; padding-left: 20px; position: relative; line-height: 1.6; }
-        .accord-body li::before { content: "◆"; position: absolute; left: 0; color: #a071f5; font-size: 10px; top: 5px; }
+        .app-card:hover { transform: translateY(-5px); border-color: rgba(160,113,245,.55); }
+        .app-image-wrap {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #251845, #17233f);
+            border: 1px solid rgba(160,113,245,.25);
+        }
+        .app-image { width: 100%; height: 100%; object-fit: cover; }
+        .app-card h4 { margin-bottom: 8px; font-size: 21px; }
+        .app-card p { flex: 1; color: var(--muted); font-size: 14px; line-height: 1.55; margin-bottom: 16px; }
+        .app-tag {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            padding: 7px 9px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 9px;
+            background: rgba(10,8,25,.72);
+            backdrop-filter: blur(8px);
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .app-buttons { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .app-buttons .btn-primary, .app-buttons .btn-secondary { width: 100%; }
 
-        /* НИЖНЯЯ НАВИГАЦИЯ */
+        .release-note { margin-top: 12px; color: #bcb6ca; font-size: 12px; text-align: center; }
+
+        .news-card, .video-card, .accord-item {
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+        }
+        .news-card { margin: 12px 0; padding: 18px; text-align: center; }
+        .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+        .social-btn { min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; font-weight: 700; }
+        .sb-tg { background: #258de0; }
+        .sb-yt { background: #dc2626; }
+        .video-block { margin-top: 26px; }
+        .video-card { overflow: hidden; }
+        .video-thumb { width: 100%; display: block; }
+        .video-caption { padding: 15px; text-align: center; font-weight: 700; }
+
+        .accordion-list { display: grid; gap: 12px; }
+        .accord-item { overflow: hidden; }
+        .accord-header { display: flex; align-items: center; justify-content: space-between; padding: 18px; cursor: pointer; font-weight: 700; }
+        .plus { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--purple); background: rgba(160,113,245,.15); }
+        .accord-body { max-height: 0; overflow: hidden; transition: .35s ease; padding: 0 18px; }
+        .accord-body.active { max-height: 500px; padding: 0 18px 18px; }
+        .accord-body ul { list-style: none; display: grid; gap: 9px; }
+        .accord-body li { color: #e7e3ef; line-height: 1.55; }
+
         .bottom-nav {
             position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(20, 15, 40, 0.8);
-            border: 1px solid rgba(160, 113, 245, 0.3);
-            backdrop-filter: blur(20px);
-            padding: 10px;
-            border-radius: 40px;
-            display: flex;
-            justify-content: space-around;
-            gap: 5px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            max-width: 95%;
-            width: 500px;
             z-index: 1000;
-        }
-
-        .nav-item {
-            cursor: pointer;
+            left: 50%; bottom: 18px; transform: translateX(-50%);
+            width: min(520px, calc(100% - 24px));
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            color: #6b647d;
-            transition: all 0.3s ease;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 8px 14px;
-            border-radius: 25px;
+            padding: 7px;
+            gap: 5px;
+            border: 1px solid rgba(160,113,245,.28);
+            border-radius: 22px;
+            background: rgba(20,15,40,.88);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 15px 40px rgba(0,0,0,.55);
         }
+        .nav-item { flex: 1; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; border-radius: 16px; color: #7d768e; background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .nav-item.active { color: #fff; background: linear-gradient(135deg, var(--violet), #9a66ed); }
+        .nav-item svg { width: 21px; height: 21px; fill: currentColor; }
 
-        .nav-item.active {
-            color: #fff;
-            background: linear-gradient(135deg, #7c3aed, #a071f5);
-            box-shadow: inset 0 2px 5px rgba(255,255,255,0.3), 0 8px 20px rgba(124,58,237,0.4);
+        @media (max-width: 620px) {
+            body { padding-inline: 12px; }
+            header { top: 8px; }
+            .logo-area { font-size: 15px; }
+            .logo-area .btn-primary { display: none; }
+            .apps-grid { grid-template-columns: 1fr; }
+            .hero-section { padding-top: 32px; }
+            .hero-buttons { display: grid; }
+            .hero-buttons a { width: 100%; }
         }
-
-        .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
     </style>
 </head>
 <body>
-
-    <!-- Размытый живой фон -->
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
 
     <div class="container">
         <header>
-            <div class="logo-area">
-                <div class="logo-icon">S</div>
-                Sayori Website
-            </div>
-            <a href="#" class="btn-primary" style="padding: 10px 20px; font-size: 13px;">Поддержать</a>
+            <div class="logo-area"><div class="logo-icon">S</div><span>Sayori Website</span></div>
+            <a href="#" class="btn-primary" style="min-height:40px;padding:9px 14px">Поддержать</a>
         </header>
 
-        <!-- Главная -->
-        <div id="page-home" class="page active">
-            <div class="hero-section">
-                <h1 class="hero-title">Добро пожаловать на Sayori Website!</h1>
-                <p class="hero-desc">Здесь вы можете скачать мои программы для Windows, следить за обновлениями и находить самые свежие новости.</p>
-                
-                <div class="hero-buttons">
-                    <a href="#" onclick="switchPage('page-programs', document.querySelectorAll('.nav-item')[1]); return false;" class="btn-primary">🚀 Скачать программы</a>
-                    <a href="#" onclick="switchPage('page-updates', document.querySelectorAll('.nav-item')[2]); return false;" class="btn-secondary">📢 Смотреть обновления</a>
-                    <a href="#" onclick="switchPage('page-updates', document.querySelectorAll('.nav-item')[2]); return false;" class="btn-primary">🎉 Анонсы</a>
-                </div>
-            </div>
-
-            <div class="news-card">
-                <h4>🎉 Анонс новой программы MediaCloud! Уже доступно для скачивания.</h4>
-            </div>
-
-            <div class="social-row">
-                <a href="https://t.me/NeDeVerL" target="_blank" class="social-btn sb-tg">
-                    <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px; height:20px;">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                    </svg>
-                    Telegram
-                </a>
-                <a href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" class="social-btn sb-yt">
-                    <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px; height:22px;">
-                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
-                    YouTube
-                </a>
-            </div>
-
-            <div class="video-block">
-                <h4 style="text-align: center; color: #b0aac4; margin-bottom: 15px;">Самое актуальное видео</h4>
-                <a href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" class="video-card">
-                    <img src="https://img.youtube.com/vi/QDnCx9ksGV4/maxresdefault.jpg" alt="Video Preview" class="video-thumb">
-                    <div class="video-caption">Смотреть актуальное видео</div>
-                </a>
-            </div>
-        </div>
-
-        <!-- Программы -->
-        <div id="page-programs" class="page">
-            <h3 class="section-title">Мои программы</h3>
-            
-            <div class="app-card">
-                <!-- ✅ ОБЛОЖКА MEDIACLOUD: 
-                     Положите файл с названием "mediacloud.png" или "mediacloud.jpg" в корень вашего репозитория GitHub.
-                     Ссылка ниже автоматически подхватит его. -->
-                <img src="mediacloud.jpg" alt="MediaCloud Logo" class="app-image" onerror="this.src='https://via.placeholder.com/600x338/a071f5/ffffff?text=MediaCloud'">
-                
-                <h4>MediaCloud</h4>
-                <p>Музыкальный плеер по типу SoundCloud, но полностью оффлайн. Своя аватарка, обложки, авторы и личные плейлисты.</p>
-                
-                <div class="app-buttons">
-                    <a href="#" class="btn-primary">📥 Скачать MediaCloud</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Обновления -->
-        <div id="page-updates" class="page">
-            <h3 class="section-title">Обновления и требования</h3>
-            
-            <div class="accordion-list">
-                <div class="accord-item">
-                    <div class="accord-header" onclick="toggleAccordion(this)">
-                        Системные требования
-                        <span class="plus">+</span>
-                    </div>
-                    <div class="accord-body">
-                        <ul>
-                            <li><strong>Для запуска программ:</strong></li>
-                            <li>Windows 10 1809 и выше.<br>Библиотека NET Core 8.0.</li>
-                            <li style="margin-top: 5px;">Для полного функционала нужна Windows 11 22H2.</li>
-                        </ul>
+        <main>
+            <section id="page-home" class="page active">
+                <div class="hero-section">
+                    <h1 class="hero-title">Программы и проекты Sayori</h1>
+                    <p class="hero-desc">Скачивайте мои программы для Windows, узнавайте о новых проектах и следите за обновлениями.</p>
+                    <div class="hero-buttons">
+                        <a href="#" onclick="switchPage('page-programs', document.querySelectorAll('.nav-item')[1]); return false;" class="btn-primary">🚀 Мои программы</a>
+                        <a href="#" onclick="switchPage('page-updates', document.querySelectorAll('.nav-item')[2]); return false;" class="btn-secondary">📢 Обновления</a>
                     </div>
                 </div>
 
-                <div class="accord-item">
-                    <div class="accord-header" onclick="toggleAccordion(this)">
-                        Новое обновление — MediaCloud (Июль 2026)
-                        <span class="plus">+</span>
-                    </div>
-                    <div class="accord-body">
-                        <p style="color: #b0aac4; line-height: 1.6; font-size: 14px;">Долгожданный релиз! Загружайте свои треки, меняйте аватарки и создавайте красивые плейлисты.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+                <div class="news-card"><strong>🎉 MediaCloud — предполагаемый выход в марте 2027 года</strong></div>
 
+                <div class="social-row">
+                    <a href="https://t.me/NeDeVerL" target="_blank" rel="noopener" class="social-btn sb-tg">Telegram</a>
+                    <a href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener" class="social-btn sb-yt">YouTube</a>
+                </div>
+
+                <div class="video-block">
+                    <h4 style="text-align:center;color:var(--muted);margin-bottom:12px">Самое актуальное видео</h4>
+                    <a href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener" class="video-card">
+                        <img src="https://img.youtube.com/vi/QDnCx9ksGV4/maxresdefault.jpg" alt="Актуальное видео" class="video-thumb">
+                        <div class="video-caption">Смотреть актуальное видео</div>
+                    </a>
+                </div>
+            </section>
+
+            <section id="page-programs" class="page">
+                <h3 class="section-title">Мои программы</h3>
+                <div class="apps-grid">
+                    <article class="app-card">
+                        <div class="app-image-wrap">
+                            <img src="mediacloud.png" alt="MediaCloud" class="app-image" onerror="this.style.display='none'">
+                            <span class="app-tag">ПРИБЛ. МАРТ 2027</span>
+                        </div>
+                        <h4>MediaCloud</h4>
+                        <p>Музыкальный офлайн-плеер с плейлистами, своими обложками, аватарками и удобной библиотекой треков.</p>
+                        <div class="app-buttons">
+                            <a href="#" class="btn-primary">📥 Скачать MediaCloud</a>
+                        </div>
+                        <p class="release-note">Нет точной даты выхода — это предположение.</p>
+                    </article>
+
+                    <article class="app-card">
+                        <div class="app-image-wrap">
+                            <img src="32391.jpg" alt="Калькулятор Rust" class="app-image" onerror="this.style.display='none'">
+                            <span class="app-tag">RUST • WINDOWS</span>
+                        </div>
+                        <h4>Калькулятор Rust</h4>
+                        <p>Настраиваемый калькулятор для Windows, переписанный на Rust. Исходный код, сборка и будущие релизы находятся в репозитории GitHub.</p>
+                        <div class="app-buttons">
+                            <a href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener" class="btn-primary">📥 Открыть для скачивания</a>
+                            <a href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener" class="btn-secondary">Посмотреть исходный код</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="page-updates" class="page">
+                <h3 class="section-title">Обновления и требования</h3>
+                <div class="accordion-list">
+                    <article class="accord-item">
+                        <div class="accord-header" onclick="toggleAccordion(this)">Системные требования <span class="plus">+</span></div>
+                        <div class="accord-body"><ul>
+                            <li><strong>Для запуска программ:</strong> Windows 10 1809 и выше.</li>
+                            <li>Для NET-приложений может потребоваться .NET 8.</li>
+                            <li>Для полного функционала MediaCloud рекомендуется Windows 11 22H2.</li>
+                        </ul></div>
+                    </article>
+
+                    <article class="accord-item">
+                        <div class="accord-header" onclick="toggleAccordion(this)">MediaCloud — дата выхода <span class="plus">+</span></div>
+                        <div class="accord-body"><ul>
+                            <li><strong>Предполагаемая дата выхода:</strong> март 2027 года.</li>
+                            <li>Нет точной даты выхода — это предположения.</li>
+                        </ul></div>
+                    </article>
+
+                    <article class="accord-item">
+                        <div class="accord-header" onclick="toggleAccordion(this)">Калькулятор Rust <span class="plus">+</span></div>
+                        <div class="accord-body"><ul>
+                            <li>Новая версия калькулятора размещается в репозитории <strong>makoadderli-hue/calculator-rust</strong>.</li>
+                            <li>Скачать готовую сборку можно будет из GitHub Releases после её публикации.</li>
+                        </ul></div>
+                    </article>
+                </div>
+            </section>
+        </main>
     </div>
 
-    <div class="bottom-nav">
-        <div class="nav-item active" onclick="switchPage('page-home', this)">
-            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <span>Главная</span>
-        </div>
-        <div class="nav-item" onclick="switchPage('page-programs', this)">
-            <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
-            <span>Программы</span>
-        </div>
-        <div class="nav-item" onclick="switchPage('page-updates', this)">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M13 6h-2v7h2V6zm0 8h-2v2h2v-2z"/></svg>
-            <span>Обновления</span>
-        </div>
-    </div>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+        <button class="nav-item active" onclick="switchPage('page-home', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Главная</span></button>
+        <button class="nav-item" onclick="switchPage('page-programs', this)"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span>Программы</span></button>
+        <button class="nav-item" onclick="switchPage('page-updates', this)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>Обновления</span></button>
+    </nav>
 
     <script>
         function switchPage(pageId, navElement) {
             document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
-
-            document.querySelectorAll('.bottom-nav .nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
             navElement.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function toggleAccordion(header) {
             const body = header.nextElementSibling;
             const plus = header.querySelector('.plus');
-            
             document.querySelectorAll('.accord-body').forEach(el => {
-                if(el !== body && el.classList.contains('active')) {
+                if (el !== body && el.classList.contains('active')) {
                     el.classList.remove('active');
-                    el.previousElementSibling.querySelector('.plus').innerText = '+';
+                    el.previousElementSibling.querySelector('.plus').textContent = '+';
                 }
             });
-
-            if (body.classList.contains('active')) {
-                body.classList.remove('active');
-                plus.innerText = '+';
-            } else {
-                body.classList.add('active');
-                plus.innerText = '−';
-            }
+            body.classList.toggle('active');
+            plus.textContent = body.classList.contains('active') ? '−' : '+';
         }
     </script>
 </body>
