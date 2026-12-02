@@ -118,7 +118,7 @@ details ul{animation:dd .3s ease}
 <div class="hero">
 <h1>Программы и проекты Freliz</h1>
 <p>Скачивайте мои программы для Windows, узнавайте о новых проектах и следите за обновлениями.</p>
-<div class="row"><a class="btn" href="#page-programs" data-go="page-programs">Мои программы</a><a class="btn o" href="#page-updates" data-go="page-updates" style="color:inherit;border-color:currentColor">Обновления</a></div>
+<div class="row"><a class="btn" href="#page-programs" data-go="page-programs">Мои программы</a><a class="btn o" href="#page-updates" data-go="page-updates" style="color:inherit;border-color:var(--out)">Обновления</a></div>
 </div>
 <div class="news"><i>i</i><span>MediaCloud — предполагаемый выход в марте 2027 года</span></div>
 <div class="soc">
@@ -142,7 +142,7 @@ details ul{animation:dd .3s ease}
 <p class="note">Нет точной даты выхода — это предположение.</p>
 </article>
 <article class="card app">
-<div class="img"><img src="32391.jpg" alt="Калькулятор Rust" onerror="this.style.display='none'"><span class="chip">Rust, Windows</span></div>
+<div class="img"><img src="calc.jpg" alt="Калькулятор Rust" onerror="this.style.display='none'"><span class="chip">Rust, Windows</span></div>
 <h3>Калькулятор Rust</h3>
 <p>Настраиваемый калькулятор для Windows, переписанный на Rust. Автор переписки калькулятора: <strong>@FrelizNew</strong>. Исходный код, сборка и будущие релизы находятся в репозитории GitHub.</p>
 <div class="row"><a class="btn" href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener">Открыть для скачивания</a><a class="btn o" href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener">Посмотреть исходный код</a></div>
@@ -169,7 +169,7 @@ details ul{animation:dd .3s ease}
 <article class="card app">
 <div class="img" style="aspect-ratio:auto;padding:16px 12px"><span class="chip" style="position:static">Март 2027</span></div>
 <h3>MediaCloud</h3>
-<p>Музыкальный офлайн-плеер с плейлистами, собственными обложками и библиотекой треков.<br><strong>Предполагаемый срок выхода:</strong> март 2027 года.</p>
+<p>Музыкальный офлайн-плеер с плейлистами, собственными обложками и библиотекой треков.<br><strong>Предполагаемый срок:</strong> март 2027 года.</p>
 <p class="note" style="text-align:left">Точная дата не объявлена.</p>
 </article>
 </div>
@@ -178,8 +178,8 @@ details ul{animation:dd .3s ease}
 <section id="page-updates" class="page">
 <h2>Обновления и требования</h2>
 <div class="acc">
-<details name="a"><summary>Системные требования</summary><ul><li><strong>Для запуска программ:</strong> Windows 10 1809 и выше.</li><li>Для NET-приложений может потребоваться .NET 8.</li><li>Для полного функционала MediaCloud рекомендуется Windows 11 22H2.</li></ul></details>
-<details name="a"><summary>MediaCloud — дата выхода</summary><ul><li><strong>Предполагаемая дата выхода:</strong> март 2027 года.</li><li>Нет точной даты выхода — это предположения.</li></ul></details>
+<details name="a"><summary>Системные требования</summary><ul><li><strong>Для запуска программ:</strong> Windows 10 1809 и выше.</li><li>Для NET-приложений дополнительно потребуется установленный .NET (версия зависит от сборки).</li></ul></details>
+<details name="a"><summary>MediaCloud — дата выхода</summary><ul><li><strong>Предполагаемая дата выхода:</strong> март 2027 года.</li><li>Нет точной даты — это план, срок может измениться.</li></ul></details>
 <details name="a"><summary>Калькулятор Rust</summary><ul><li>Автор переписки калькулятора: <strong>@FrelizNew</strong>.</li><li>Новая версия размещается в репозитории <strong>makoadderli-hue/calculator-rust</strong>.</li><li>Скачать готовую сборку можно будет из GitHub Releases после её публикации.</li></ul></details>
 </div>
 </section>
@@ -188,18 +188,19 @@ details ul{animation:dd .3s ease}
 <nav class="navbar" aria-label="Основная навигация"><div class="in">
 <button class="item on" data-go="page-home"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>Главная</button>
 <button class="item" data-go="page-programs"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg></span>Программы</button>
-<button class="item" data-go="page-plans"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM5 8V6h14v2z"/></svg></span>Планы</button>
+<button class="item" data-go="page-plans"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/></svg></span>Планы</button>
 <button class="item" data-go="page-updates"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg></span>Обновления</button>
 </div></nav>
 <script>
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.item').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo({top:0})}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.item').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});location.hash=id}
+go(location.hash.slice(1)||'page-home');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 const r=document.documentElement,M=document.querySelector('meta[name=theme-color]'),mq=matchMedia('(prefers-color-scheme: dark)');
 const ap=t=>{r.dataset.theme=t;M.content=getComputedStyle(r).getPropertyValue('--bg').trim()};
 ap(r.dataset.theme);
 th.onclick=()=>{const x=r.dataset.theme=='dark'?'light':'dark';sw(x);try{localStorage.setItem('t',x)}catch(e){}};
 mq.onchange=e=>{try{if(localStorage.getItem('t'))return}catch(x){}ap(e.matches?'dark':'light')};
-const sw=t=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!document.startViewTransition){ap(t);return}th.animate({transform:['rotate(0)','rotate(360deg)']},{duration:600,easing:'cubic-bezier(.2,0,0,1)'});const b=th.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(()=>ap(t)).ready.then(()=>r.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}))};
+const sw=t=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!document.startViewTransition){ap(t);return}th.animate({transform:['rotate(0)','rotate(360deg)']},{duration:600,easing:'cubic-bezier(.2,0,0,1)'});document.startViewTransition(()=>ap(t))};
 document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t=e.target.closest('.btn,.ib,summary,.ind,.vid');if(!t)return;const b=t.getBoundingClientRect(),s=Math.max(b.width,b.height)*2,x=document.createElement('span');x.className='rip';x.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-b.left-s/2}px;top:${e.clientY-b.top-s/2}px`;t.appendChild(x);x.onanimationend=()=>x.remove();setTimeout(()=>x.remove(),900)});
 </script>
 </body>
