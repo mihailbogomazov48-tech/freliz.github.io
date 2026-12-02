@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FEF7FF">
-<meta name="description" content="Программы и проекты Freliz для Windows: MediaCloud, Калькулятор Rust и новые проекты.">
 <title>Freliz Programs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,37 +12,195 @@
 <style>
 :root{--bg:#FEF7FF;--sc:#F3EDF7;--sch:#ECE6F0;--on:#1D1B20;--onv:#49454F;--out:#CAC4D0;--p:#6750A4;--onp:#fff;--pc:#EADDFF;--onpc:#21005D;--sec:#E8DEF8;--onsec:#1D192B}
 :root[data-theme=dark]{--bg:#141218;--sc:#211F26;--sch:#2B2930;--on:#E6E0E9;--onv:#CAC4D0;--out:#49454F;--p:#D0BCFF;--onp:#381E72;--pc:#4F378B;--onpc:#EADDFF;--sec:#4A4458;--onsec:#E8DEF8}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{min-height:100vh;padding:0 16px 112px;background:var(--bg);color:var(--on);font:400 16px/1.5 Roboto,system-ui,sans-serif;letter-spacing:.01em}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--p);outline-offset:3px}.w{max-width:900px;margin:0 auto}
-.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;height:64px;margin:0 -16px 12px;padding:0 16px;background:var(--bg)}.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pc);color:var(--onpc);font-weight:700}.brand{flex:1;font-size:22px;line-height:28px}.ib{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--onv);font-size:20px;cursor:pointer}
-.btn{position:relative;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px;border:1px solid transparent;border-radius:999px;background:var(--p);color:var(--onp);font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;cursor:pointer;overflow:hidden}.btn.t{background:var(--sec);color:var(--onsec)}.btn.o{background:none;border-color:var(--out);color:var(--p)}.btn:disabled{opacity:.62;cursor:not-allowed}.btn:hover:after,.ib:hover,.item:hover .ind{background-image:linear-gradient(color-mix(in srgb,currentColor 8%,transparent),color-mix(in srgb,currentColor 8%,transparent))}.btn:after{content:"";position:absolute;inset:0;pointer-events:none}.btn:active:after{background-image:linear-gradient(color-mix(in srgb,currentColor 12%,transparent),color-mix(in srgb,currentColor 12%,transparent))}.page{display:none}.page.on{display:block}
-.hero{position:relative;overflow:hidden;margin-bottom:12px;padding:34px 26px;border-radius:28px;background:var(--pc);color:var(--onpc)}.hero>*{position:relative;z-index:1}.hero h1{max-width:650px;margin-bottom:12px;font-size:clamp(34px,8vw,48px);line-height:1.12;font-weight:400}.hero p{max-width:560px;margin-bottom:24px}.row{display:flex;flex-wrap:wrap;gap:8px}.news{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding:16px 20px;border-radius:16px;background:var(--sec);color:var(--onsec);font-weight:500}.news i{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--p);color:var(--onp);font-style:normal}.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.soc .btn{min-height:48px}.card{border-radius:16px;background:var(--sc);overflow:hidden}.vid{display:block}.vid img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--sch)}.vid div{padding:16px}.vid small{display:block;color:var(--onv);font-size:14px}.vid b{display:block;font:400 22px/28px Roboto,sans-serif}
-h2{margin:8px 4px 20px;font:400 32px/40px Roboto,sans-serif}.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.app{display:flex;flex-direction:column;padding:12px}.img{position:relative;aspect-ratio:16/10;margin-bottom:16px;border-radius:12px;background:var(--sch);overflow:hidden}.img>img{width:100%;height:100%;object-fit:cover;display:block}.chip{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:8px;background:var(--bg);color:var(--on);font:500 14px Roboto,sans-serif}.app h3{margin:0 8px 8px;font:400 22px/28px Roboto,sans-serif}.app p{flex:1;margin:0 8px 16px;color:var(--onv);font-size:14px;line-height:20px}.app p strong{color:var(--on);font-weight:500}.app .row{flex-direction:column;margin:0 8px 8px}.app .row .btn{width:100%}.app .note{flex:none;margin:0 8px 8px;font-size:12px;text-align:center}.placeholder{height:100%;display:grid;place-items:center;color:var(--p);font-size:60px;font-weight:700;background:radial-gradient(circle at 75% 25%,var(--pc),transparent 45%),linear-gradient(135deg,var(--sc),var(--sch))}.section-intro{margin:-10px 4px 20px;color:var(--onv)}
-.acc{display:grid;gap:8px}details{border-radius:12px;background:var(--sc)}summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font:500 16px Roboto,sans-serif;cursor:pointer;list-style:none;border-radius:12px}summary::-webkit-details-marker{display:none}summary:hover{background:var(--sch)}summary:after{content:"";width:10px;height:10px;border:solid var(--onv);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}details[open] summary:after{transform:rotate(225deg)}details ul{display:grid;gap:8px;padding:0 20px 18px 40px;color:var(--onv);font-size:14px;line-height:20px}details strong{color:var(--on);font-weight:500}
-.navbar{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;justify-content:center;min-height:80px;padding:10px 8px 14px;background:var(--sch)}.navbar .in{display:flex;width:min(560px,100%);gap:4px}.item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--onv);font:500 11px/16px Roboto,sans-serif;cursor:pointer}.ind{width:min(68px,100%);height:32px;display:grid;place-items:center;border-radius:16px;transition:background-color .2s}.item svg{width:24px;height:24px;fill:currentColor}.item.on{color:var(--on)}.item.on .ind{background:var(--sec);color:var(--onsec)}
-@media(max-width:480px){.brand{font-size:18px}.bar>.btn{padding-inline:15px}.hero{padding:28px 20px}.news{gap:12px;padding:14px}.item{font-size:10px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(prefers-reduced-motion:no-preference){@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes morph{50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:rotate(160deg)}}@keyframes ripple{to{transform:scale(1);opacity:0}}.page.on>:not(.apps):not(.acc),.page.on .apps>*,.page.on .acc>*{animation:rise .45s cubic-bezier(.2,0,0,1) backwards}.hero:before,.hero:after{content:"";position:absolute;background:var(--p);opacity:.13;animation:morph 12s ease-in-out infinite}.hero:before{right:-55px;top:-70px;width:210px;height:210px}.hero:after{left:-45px;bottom:-80px;width:150px;height:150px;animation-direction:reverse}.card{transition:box-shadow .25s,transform .25s}.card:hover{box-shadow:0 2px 8px #0002;transform:translateY(-2px)}.btn,.ib,summary,.ind,.vid{position:relative;overflow:hidden}.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:ripple .6s ease forwards;pointer-events:none}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding:0 16px 110px;background:var(--bg);color:var(--on);font:400 16px/1.5 Roboto,system-ui,sans-serif;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.w{max-width:840px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;height:64px;margin:0 -16px 12px;padding:0 16px;background:var(--bg)}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pc);color:var(--onpc);font-weight:700}
+.bar .t{flex:1;font-size:22px;line-height:28px}
+.ib{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--onv);font-size:20px;cursor:pointer}
+.btn{position:relative;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px;border:1px solid transparent;border-radius:999px;background:var(--p);color:var(--onp);font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;cursor:pointer;overflow:hidden}
+.btn.t{background:var(--sec);color:var(--onsec)}
+.btn.o{background:none;border-color:var(--out);color:var(--p)}
+.btn:hover:after,.ib:hover,.item:hover .ind{background-image:linear-gradient(color-mix(in srgb,currentColor 8%,transparent),color-mix(in srgb,currentColor 8%,transparent))}
+.btn:after{content:"";position:absolute;inset:0}
+.btn:active:after{background-image:linear-gradient(color-mix(in srgb,currentColor 12%,transparent),color-mix(in srgb,currentColor 12%,transparent))}
+.btn:hover:not(.t):not(.o){box-shadow:0 1px 3px 1px rgba(0,0,0,.15)}
+.page{display:none}.page.on{display:block}
+.hero{margin-bottom:12px;padding:32px 24px;border-radius:28px;background:var(--pc);color:var(--onpc)}
+.hero h1{margin-bottom:12px;font-size:clamp(34px,8vw,45px);line-height:1.15;font-weight:400}
+.hero p{max-width:480px;margin-bottom:24px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.news{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding:16px 20px;border-radius:16px;background:var(--sec);color:var(--onsec);font-weight:500}
+.news i{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--p);color:var(--onp);font-style:normal}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.soc .btn{min-height:48px}
+.card{border-radius:12px;background:var(--sc);overflow:hidden}
+.vid{display:block}
+.vid img{width:100%;display:block}
+.vid div{padding:16px}
+.vid small,.sub{display:block;color:var(--onv);font-size:14px}
+.vid b{display:block;font:400 22px/28px Roboto,sans-serif}
+h2{margin:8px 4px 20px;font:400 32px/40px Roboto,sans-serif}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.app{display:flex;flex-direction:column;padding:12px}
+.img{position:relative;aspect-ratio:16/10;margin-bottom:16px;border-radius:12px;background:var(--sch);overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:var(--bg);color:var(--on);font:500 14px Roboto,sans-serif}
+.app h3{margin:0 8px 8px;font:400 22px/28px Roboto,sans-serif}
+.app p{flex:1;margin:0 8px 16px;color:var(--onv);font-size:14px;line-height:20px}
+.app p strong{color:var(--on);font-weight:500}
+.app .row{flex-direction:column;margin:0 8px 8px}
+.app .row .btn{width:100%}
+.app .note{flex:none;margin:0 8px 8px;font-size:12px;text-align:center}
+.acc{display:grid;gap:8px}
+details{border-radius:12px;background:var(--sc)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font:500 16px Roboto,sans-serif;cursor:pointer;list-style:none;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--sch)}
+summary:after{content:"";width:10px;height:10px;border:solid var(--onv);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details[open] summary:after{transform:rotate(225deg)}
+details ul{display:grid;gap:8px;padding:0 20px 18px 40px;color:var(--onv);font-size:14px;line-height:20px}
+details strong{color:var(--on);font-weight:500}
+.navbar{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;justify-content:center;height:80px;padding:12px 8px 16px;background:var(--sch)}
+.navbar .in{display:flex;width:min(480px,100%);gap:8px}
+.item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--onv);font:500 12px/16px Roboto,sans-serif;cursor:pointer}
+.ind{width:64px;height:32px;display:grid;place-items:center;border-radius:16px;transition:background-color .2s}
+.item svg{width:24px;height:24px;fill:currentColor}
+.item.on{color:var(--on)}
+.item.on .ind{background:var(--sec);color:var(--onsec)}
+.rip{position:absolute;pointer-events:none;border-radius:50%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rip{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes dd{from{opacity:0;transform:translateY(-6px)}}
+.page.on>:not(.apps):not(.acc),.page.on .apps>*,.page.on .acc>*{animation:up .6s cubic-bezier(.2,0,0,1) backwards}
+.page.on>:nth-child(2){animation-delay:.08s}.page.on>:nth-child(3){animation-delay:.16s}.page.on>:nth-child(4){animation-delay:.24s}.page.on>:nth-child(5){animation-delay:.32s}
+.page.on .apps>*,.page.on .acc>*{animation-delay:.1s}
+.page.on .apps>:nth-child(2),.page.on .acc>:nth-child(2){animation-delay:.2s}.page.on .acc>:nth-child(3){animation-delay:.3s}
+details ul{animation:dd .3s ease}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+@keyframes mo{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;transform:rotate(0)}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:rotate(180deg)}}
+@keyframes ind{from{transform:scaleX(.35);opacity:.3}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes pl{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--p) 25%,transparent)}}
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero:before,.hero:after{content:"";position:absolute;background:var(--p);opacity:.16;animation:mo 10s ease-in-out infinite}
+.hero:before{right:-50px;top:-60px;width:220px;height:220px}
+.hero:after{left:-40px;bottom:-70px;width:150px;height:150px;animation-duration:13s;animation-direction:reverse}
+.item.on .ind{animation:ind .4s cubic-bezier(.2,0,0,1)}
+.item.on svg{animation:pop .4s}
+.news i{animation:pl 2.4s ease-in-out infinite}
+.card{transition:box-shadow .3s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1)}
+.card:hover{box-shadow:0 1px 3px 1px rgba(0,0,0,.2);transform:translateY(-3px)}
+.img img,.vid img{transition:transform .6s cubic-bezier(.2,0,0,1)}
+.card:hover .img img,.vid:hover img{transform:scale(1.06)}
+.btn,.ib,summary,.ind,.vid{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .6s cubic-bezier(.2,0,0,1) forwards;pointer-events:none}
+}
 </style>
 </head>
 <body>
 <div class="w">
-<header class="bar"><span class="logo" aria-hidden="true">F</span><span class="brand">Freliz Programs</span><button class="ib" id="theme-toggle" type="button" aria-label="Сменить тему" title="Светлая / тёмная тема">◐</button><a class="btn t" href="https://t.me/lilmonika" target="_blank" rel="noopener noreferrer">Связаться</a></header>
+<div class="bar">
+<span class="logo">F</span><span class="t">Freliz Programs</span>
+<button class="ib" id="th" aria-label="Сменить тему" title="Светлая / тёмная тема">◐</button>
+<a class="btn t" href="https://t.me/lilmonika" target="_blank" rel="noopener">Связаться</a>
+</div>
 <main>
-<section id="page-home" class="page on" aria-labelledby="home-title"><div class="hero"><h1 id="home-title">Программы и проекты Freliz</h1><p>Полезные программы для Windows, новые проекты и новости разработки — всё в одном месте.</p><div class="row"><a class="btn" href="#page-programs" data-go="page-programs">Мои программы</a><a class="btn o" href="#page-plans" data-go="page-plans" style="color:inherit;border-color:currentColor">Планы и проекты</a></div></div><div class="news"><i aria-hidden="true">i</i><span>В разработке: кликер по мотивам Lucky Star и программа записи образов на USB.</span></div><div class="soc"><a class="btn t" href="https://t.me/lilmonika" target="_blank" rel="noopener noreferrer">Telegram</a><a class="btn t" href="https://youtube.com/@freliznew" target="_blank" rel="noopener noreferrer">YouTube</a></div><a class="card vid" href="https://youtube.com/@freliznew" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/QDnCx9ksGV4/maxresdefault.jpg" alt="Актуальное видео"><div><small>Видео на канале</small><b>Смотреть канал Freliz</b></div></a></section>
-<section id="page-programs" class="page" aria-labelledby="programs-title"><h2 id="programs-title">Мои программы</h2><p class="section-intro">Готовые приложения и проекты, которые сейчас разрабатываются.</p><div class="apps">
-<article class="card app"><div class="img"><img src="mediacloud.png" alt="MediaCloud" onerror="this.style.display='none'"><span class="chip">Приблизительно март 2027</span></div><h3>MediaCloud</h3><p>Музыкальный офлайн-плеер с плейлистами, своими обложками, аватарками и удобной библиотекой треков.</p><div class="row"><button class="btn" type="button" disabled>В разработке</button></div><p class="note">Точная дата выхода не объявлена.</p></article>
-<article class="card app"><div class="img"><img src="32391.jpg" alt="Калькулятор Rust" onerror="this.style.display='none'"><span class="chip">Rust · Windows</span></div><h3>Калькулятор Rust</h3><p>Настраиваемый калькулятор для Windows, переписанный на Rust. Автор переработки: <strong>@FrelizNew</strong>. Исходный код и релизы опубликованы на GitHub.</p><div class="row"><a class="btn" href="https://github.com/makoadderli-hue/calculator-rust/releases/latest" target="_blank" rel="noopener noreferrer">Скачать последнюю версию</a><a class="btn o" href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener noreferrer">Исходный код</a></div></article>
-<article class="card app"><div class="img"><div class="placeholder" aria-hidden="true">☆</div><span class="chip">Планируется · декабрь 2026</span></div><h3>Lucky Star Clicker</h3><p>Кликер с персонажами из аниме <strong>Lucky Star</strong>. Планируются персонажи, улучшения и прогресс кликов. Проект задуман; подробности могут измениться.</p><div class="row"><button class="btn" type="button" disabled>Планируется</button></div><p class="note">Ориентировочно декабрь 2026 года. Точная дата неизвестна.</p></article>
-<article class="card app"><div class="img"><div class="placeholder" aria-hidden="true">USB</div><span class="chip">Планируется · 20 января 2027</span></div><h3>Freliz USB Writer</h3><p>Утилита для записи ISO-образов на USB-накопители — в духе Rufus, с простым интерфейсом для Windows. Планируется разработка на <strong>C#</strong>.</p><div class="row"><button class="btn" type="button" disabled>Планируется</button></div><p class="note">Ориентировочная дата выхода — 20 января 2027 года.</p></article>
-</div></section>
-<section id="page-plans" class="page" aria-labelledby="plans-title"><h2 id="plans-title">Планы и проекты</h2><p class="section-intro">Будущие программы и ориентировочные даты. Сроки могут измениться; для проектов в разработке точная дата не всегда известна.</p><div class="acc"><details open><summary>Lucky Star Clicker</summary><ul><li>Кликер с персонажами из аниме <strong>Lucky Star</strong>.</li><li>Планируемый срок: <strong>декабрь 2026 года</strong>.</li><li>Точная дата выхода пока неизвестна.</li></ul></details><details><summary>Программа записи ISO на USB</summary><ul><li>Утилита для Windows по записи образов на USB-накопители, по назначению похожая на Rufus.</li><li>Планируемый язык разработки: <strong>C#</strong>.</li><li>Ориентировочная дата: <strong>20 января 2027 года</strong>; срок может измениться.</li></ul></details><details><summary>MediaCloud</summary><ul><li>Музыкальный офлайн-плеер с плейлистами, собственными обложками и библиотекой треков.</li><li>Предполагаемый срок выхода: <strong>март 2027 года</strong>; точная дата не объявлена.</li></ul></details></div></section>
-<section id="page-updates" class="page" aria-labelledby="updates-title"><h2 id="updates-title">Обновления и требования</h2><div class="acc"><details><summary>Системные требования</summary><ul><li><strong>Для запуска программ:</strong> Windows 10 1809 и выше.</li><li>Для .NET-приложений может потребоваться .NET 8.</li><li>Для полного функционала MediaCloud рекомендуется Windows 11 22H2.</li></ul></details><details><summary>Калькулятор Rust</summary><ul><li>Автор переработки: <strong>@FrelizNew</strong>.</li><li>Исходный код и релизы опубликованы в <a href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener noreferrer"><strong>репозитории GitHub</strong></a>.</li><li><a href="https://github.com/makoadderli-hue/calculator-rust/releases/latest" target="_blank" rel="noopener noreferrer"><strong>Скачать последнюю версию</strong></a>.</li></ul></details><details><summary>Даты будущих проектов</summary><ul><li>Lucky Star Clicker — ориентировочно декабрь 2026 года, точная дата неизвестна.</li><li>Утилита записи ISO на USB — ориентировочно 20 января 2027 года.</li><li>Это планы, даты могут измениться.</li></ul></details></div></section>
-</main></div>
-<nav class="navbar" aria-label="Основная навигация"><div class="in"><button class="item on" type="button" data-go="page-home" aria-current="page"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>Главная</button><button class="item" type="button" data-go="page-programs"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg></span>Программы</button><button class="item" type="button" data-go="page-plans"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM7 7h10v2H7Zm0 4h10v2H7Zm0 4h7v2H7Z"/></svg></span>Планы</button><button class="item" type="button" data-go="page-updates"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg></span>Обновления</button></div></nav>
+<section id="page-home" class="page on">
+<div class="hero">
+<h1>Программы и проекты Freliz</h1>
+<p>Скачивайте мои программы для Windows, узнавайте о новых проектах и следите за обновлениями.</p>
+<div class="row"><a class="btn" href="#page-programs" data-go="page-programs">Мои программы</a><a class="btn o" href="#page-updates" data-go="page-updates" style="color:inherit;border-color:currentColor">Обновления</a></div>
+</div>
+<div class="news"><i>i</i><span>MediaCloud — предполагаемый выход в марте 2027 года</span></div>
+<div class="soc">
+<a class="btn t" href="https://t.me/NeDeVerL" target="_blank" rel="noopener">Telegram</a>
+<a class="btn t" href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener">YouTube</a>
+</div>
+<a class="card vid" href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener">
+<img src="https://img.youtube.com/vi/QDnCx9ksGV4/maxresdefault.jpg" alt="Актуальное видео">
+<div><small>Самое актуальное видео</small><b>Смотреть актуальное видео</b></div>
+</a>
+</section>
+
+<section id="page-programs" class="page">
+<h2>Мои программы</h2>
+<div class="apps">
+<article class="card app">
+<div class="img"><img src="mediacloud.png" alt="MediaCloud" onerror="this.style.display='none'"><span class="chip">Приблизительно март 2027</span></div>
+<h3>MediaCloud</h3>
+<p>Музыкальный офлайн-плеер с плейлистами, своими обложками, аватарками и удобной библиотекой треков.</p>
+<div class="row"><a class="btn" href="#">Скачать MediaCloud</a></div>
+<p class="note">Нет точной даты выхода — это предположение.</p>
+</article>
+<article class="card app">
+<div class="img"><img src="32391.jpg" alt="Калькулятор Rust" onerror="this.style.display='none'"><span class="chip">Rust, Windows</span></div>
+<h3>Калькулятор Rust</h3>
+<p>Настраиваемый калькулятор для Windows, переписанный на Rust. Автор переписки калькулятора: <strong>@FrelizNew</strong>. Исходный код, сборка и будущие релизы находятся в репозитории GitHub.</p>
+<div class="row"><a class="btn" href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener">Открыть для скачивания</a><a class="btn o" href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener">Посмотреть исходный код</a></div>
+</article>
+</div>
+</section>
+
+<section id="page-plans" class="page">
+<h2>Планы и проекты</h2>
+<p class="sub" style="margin:-8px 4px 20px">Будущие программы и ориентировочные даты. Сроки могут измениться; для проектов в разработке точная дата не всегда известна.</p>
+<div class="apps">
+<article class="card app">
+<div class="img" style="aspect-ratio:auto;padding:16px 12px"><span class="chip" style="position:static">Декабрь 2026</span></div>
+<h3>Lucky Star Clicker</h3>
+<p>Кликер с персонажами из аниме Lucky Star.<br><strong>Планируемый срок:</strong> декабрь 2026 года.</p>
+<p class="note" style="text-align:left">Точная дата выхода пока неизвестна.</p>
+</article>
+<article class="card app">
+<div class="img" style="aspect-ratio:auto;padding:16px 12px"><span class="chip" style="position:static">20 января 2027</span></div>
+<h3>Программа записи ISO на USB</h3>
+<p>Утилита для Windows по записи образов на USB-накопители, по назначению похожая на Rufus.<br><strong>Планируемый язык разработки:</strong> C#.</p>
+<p class="note" style="text-align:left">Ориентировочная дата: 20 января 2027 года; срок может измениться.</p>
+</article>
+<article class="card app">
+<div class="img" style="aspect-ratio:auto;padding:16px 12px"><span class="chip" style="position:static">Март 2027</span></div>
+<h3>MediaCloud</h3>
+<p>Музыкальный офлайн-плеер с плейлистами, собственными обложками и библиотекой треков.<br><strong>Предполагаемый срок выхода:</strong> март 2027 года.</p>
+<p class="note" style="text-align:left">Точная дата не объявлена.</p>
+</article>
+</div>
+</section>
+
+<section id="page-updates" class="page">
+<h2>Обновления и требования</h2>
+<div class="acc">
+<details name="a"><summary>Системные требования</summary><ul><li><strong>Для запуска программ:</strong> Windows 10 1809 и выше.</li><li>Для NET-приложений может потребоваться .NET 8.</li><li>Для полного функционала MediaCloud рекомендуется Windows 11 22H2.</li></ul></details>
+<details name="a"><summary>MediaCloud — дата выхода</summary><ul><li><strong>Предполагаемая дата выхода:</strong> март 2027 года.</li><li>Нет точной даты выхода — это предположения.</li></ul></details>
+<details name="a"><summary>Калькулятор Rust</summary><ul><li>Автор переписки калькулятора: <strong>@FrelizNew</strong>.</li><li>Новая версия размещается в репозитории <strong>makoadderli-hue/calculator-rust</strong>.</li><li>Скачать готовую сборку можно будет из GitHub Releases после её публикации.</li></ul></details>
+</div>
+</section>
+</main>
+</div>
+<nav class="navbar" aria-label="Основная навигация"><div class="in">
+<button class="item on" data-go="page-home"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>Главная</button>
+<button class="item" data-go="page-programs"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg></span>Программы</button>
+<button class="item" data-go="page-plans"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM5 8V6h14v2z"/></svg></span>Планы</button>
+<button class="item" data-go="page-updates"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg></span>Обновления</button>
+</div></nav>
 <script>
-const root=document.documentElement,themeMeta=document.querySelector('meta[name="theme-color"]'),themeButton=document.getElementById('theme-toggle'),systemTheme=matchMedia('(prefers-color-scheme: dark)');function applyTheme(theme){root.dataset.theme=theme;themeMeta.content=getComputedStyle(root).getPropertyValue('--bg').trim()}applyTheme(root.dataset.theme||'light');themeButton.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.startViewTransition)document.startViewTransition(()=>applyTheme(next));else applyTheme(next);try{localStorage.setItem('t',next)}catch(e){}});systemTheme.addEventListener?.('change',event=>{try{if(localStorage.getItem('t'))return}catch(e){}applyTheme(event.matches?'dark':'light')});
-function showPage(id,updateHistory=true){const page=document.getElementById(id);if(!page)return;document.querySelectorAll('.page').forEach(section=>section.classList.toggle('on',section===page));document.querySelectorAll('.item').forEach(button=>{const active=button.dataset.go===id;button.classList.toggle('on',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});if(updateHistory)history.pushState({page:id},'',`#${id}`);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}document.addEventListener('click',event=>{const control=event.target.closest('[data-go]');if(!control)return;event.preventDefault();showPage(control.dataset.go)});window.addEventListener('popstate',()=>{const id=location.hash.slice(1);showPage(document.getElementById(id)?.classList.contains('page')?id:'page-home',false)});if(location.hash&&document.getElementById(location.hash.slice(1))?.classList.contains('page'))showPage(location.hash.slice(1),false);
-document.addEventListener('pointerdown',event=>{const target=event.target.closest('.btn,.ib,summary,.ind,.vid');if(!target||target.matches(':disabled'))return;const box=target.getBoundingClientRect(),size=Math.max(box.width,box.height)*2,ripple=document.createElement('span');ripple.className='rip';ripple.style.cssText=`width:${size}px;height:${size}px;left:${event.clientX-box.left-size/2}px;top:${event.clientY-box.top-size/2}px`;target.appendChild(ripple);ripple.addEventListener('animationend',()=>ripple.remove(),{once:true})});
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.item').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo({top:0})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+const r=document.documentElement,M=document.querySelector('meta[name=theme-color]'),mq=matchMedia('(prefers-color-scheme: dark)');
+const ap=t=>{r.dataset.theme=t;M.content=getComputedStyle(r).getPropertyValue('--bg').trim()};
+ap(r.dataset.theme);
+th.onclick=()=>{const x=r.dataset.theme=='dark'?'light':'dark';sw(x);try{localStorage.setItem('t',x)}catch(e){}};
+mq.onchange=e=>{try{if(localStorage.getItem('t'))return}catch(x){}ap(e.matches?'dark':'light')};
+const sw=t=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!document.startViewTransition){ap(t);return}th.animate({transform:['rotate(0)','rotate(360deg)']},{duration:600,easing:'cubic-bezier(.2,0,0,1)'});const b=th.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(()=>ap(t)).ready.then(()=>r.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}))};
+document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t=e.target.closest('.btn,.ib,summary,.ind,.vid');if(!t)return;const b=t.getBoundingClientRect(),s=Math.max(b.width,b.height)*2,x=document.createElement('span');x.className='rip';x.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-b.left-s/2}px;top:${e.clientY-b.top-s/2}px`;t.appendChild(x);x.onanimationend=()=>x.remove();setTimeout(()=>x.remove(),900)});
 </script>
 </body>
 </html>
