@@ -1,159 +1,160 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b0819">
-    <title>Freliz Programs</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg:#0b0819; --surface:rgba(255,255,255,.055); --surface-strong:rgba(255,255,255,.09); --border:rgba(255,255,255,.12); --text:#fff; --muted:#b0aac4; --purple:#a071f5; --violet:#7c3aed; }
-        * { box-sizing:border-box; margin:0; padding:0; }
-        html { scroll-behavior:smooth; }
-        body { min-height:100vh; overflow-x:hidden; background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.24),transparent 28rem),radial-gradient(circle at 90% 80%,rgba(59,130,246,.15),transparent 25rem),var(--bg); color:var(--text); font-family:"Inter",sans-serif; padding:18px 16px 110px; }
-        a { color:inherit; text-decoration:none; }
-        .bg-blobs { position:fixed; inset:0; z-index:-1; pointer-events:none; }
-        .blob { position:absolute; border-radius:50%; filter:blur(90px); opacity:.22; }
-        .blob-1 { width:380px; height:380px; background:#7c3aed; top:-180px; left:-140px; }
-        .blob-2 { width:320px; height:320px; background:#ec4899; right:-140px; bottom:8%; }
-        .container { width:min(760px,100%); margin:0 auto; }
-        header { height:68px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:12px; z-index:100; margin-bottom:18px; padding:10px 12px; border:1px solid var(--border); border-radius:18px; background:rgba(11,8,25,.78); backdrop-filter:blur(18px); }
-        .logo-area { display:flex; align-items:center; gap:10px; font-weight:800; }
-        .logo-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:linear-gradient(135deg,#b68af8,#6d28d9); box-shadow:inset 0 1px 5px rgba(255,255,255,.35),0 8px 20px rgba(124,58,237,.35); }
-        .btn-primary,.btn-secondary { min-height:46px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; padding:12px 18px; border:1px solid transparent; font-size:14px; font-weight:700; transition:.22s ease; cursor:pointer; }
-        .btn-primary { background:linear-gradient(135deg,var(--violet),#9f67ef); box-shadow:0 10px 24px rgba(124,58,237,.28),inset 0 1px 4px rgba(255,255,255,.35); }
-        .btn-secondary { background:var(--surface); border-color:var(--border); }
-        .btn-primary:hover,.btn-secondary:hover { transform:translateY(-2px); }
-        .btn-primary:hover { box-shadow:0 14px 30px rgba(124,58,237,.42); }
-        .btn-secondary:hover { background:var(--surface-strong); }
-        .page { display:none; animation:appear .35s ease; }
-        .page.active { display:block; }
-        @keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
-        .hero-section { text-align:center; padding:44px 12px 32px; }
-        .hero-title { max-width:620px; margin:0 auto 16px; font-size:clamp(34px,8vw,58px); line-height:1.04; letter-spacing:-2px; }
-        .hero-desc { max-width:560px; margin:0 auto 28px; color:var(--muted); line-height:1.7; }
-        .hero-buttons { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
-        .section-title { margin:20px 0 22px; text-align:center; font-size:clamp(26px,6vw,36px); letter-spacing:-.8px; }
-        .apps-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-        .app-card { display:flex; min-height:100%; flex-direction:column; padding:16px; border:1px solid var(--border); border-radius:22px; background:var(--surface); backdrop-filter:blur(12px); box-shadow:0 16px 40px rgba(0,0,0,.18); transition:.25s ease; }
-        .app-card:hover { transform:translateY(-5px); border-color:rgba(160,113,245,.55); }
-        .app-image-wrap { position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:16px; margin-bottom:16px; background:linear-gradient(135deg,#251845,#17233f); border:1px solid rgba(160,113,245,.25); }
-        .app-image { width:100%; height:100%; object-fit:cover; }
-        .app-card h4 { margin-bottom:8px; font-size:21px; }
-        .app-card p { flex:1; color:var(--muted); font-size:14px; line-height:1.55; margin-bottom:16px; }
-        .app-tag { position:absolute; left:10px; top:10px; padding:7px 9px; border:1px solid rgba(255,255,255,.14); border-radius:9px; background:rgba(10,8,25,.72); backdrop-filter:blur(8px); font-size:11px; font-weight:800; }
-        .app-buttons { display:grid; grid-template-columns:1fr; gap:8px; }
-        .app-buttons .btn-primary,.app-buttons .btn-secondary { width:100%; }
-        .release-note { margin-top:12px; color:#bcb6ca; font-size:12px; text-align:center; }
-        .news-card,.video-card,.accord-item { border:1px solid var(--border); border-radius:18px; background:var(--surface); backdrop-filter:blur(12px); }
-        .news-card { margin:12px 0; padding:18px; text-align:center; }
-        .social-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
-        .social-btn { min-height:50px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; font-weight:700; }
-        .sb-tg { background:#258de0; }.sb-yt { background:#dc2626; }
-        .video-block { margin-top:26px; }.video-card { overflow:hidden; }.video-thumb { width:100%; display:block; }.video-caption { padding:15px; text-align:center; font-weight:700; }
-        .accordion-list { display:grid; gap:12px; }.accord-item { overflow:hidden; }.accord-header { display:flex; align-items:center; justify-content:space-between; padding:18px; cursor:pointer; font-weight:700; }.plus { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; color:var(--purple); background:rgba(160,113,245,.15); }.accord-body { max-height:0; overflow:hidden; transition:.35s ease; padding:0 18px; }.accord-body.active { max-height:500px; padding:0 18px 18px; }.accord-body ul { list-style:none; display:grid; gap:9px; }.accord-body li { color:#e7e3ef; line-height:1.55; }
-        .bottom-nav { position:fixed; z-index:1000; left:50%; bottom:18px; transform:translateX(-50%); width:min(520px,calc(100% - 24px)); display:flex; padding:7px; gap:5px; border:1px solid rgba(160,113,245,.28); border-radius:22px; background:rgba(20,15,40,.88); backdrop-filter:blur(20px); box-shadow:0 15px 40px rgba(0,0,0,.55); }
-        .nav-item { flex:1; min-height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:0; border-radius:16px; color:#7d768e; background:transparent; font-size:11px; font-weight:700; cursor:pointer; }.nav-item.active { color:#fff; background:linear-gradient(135deg,var(--violet),#9a66ed); }.nav-item svg { width:21px; height:21px; fill:currentColor; }
-        @media (max-width:620px) { body { padding-inline:12px; } header { top:8px; } .logo-area { font-size:15px; } .apps-grid { grid-template-columns:1fr; } .hero-section { padding-top:32px; } .hero-buttons { display:grid; } .hero-buttons a { width:100%; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FEF7FF">
+<meta name="description" content="Программы и проекты Freliz для Windows: MediaCloud и Калькулятор Rust.">
+<title>Freliz Programs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('t')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<style>
+:root{--bg:#FEF7FF;--sc:#F3EDF7;--sch:#ECE6F0;--on:#1D1B20;--onv:#49454F;--out:#CAC4D0;--p:#6750A4;--onp:#fff;--pc:#EADDFF;--onpc:#21005D;--sec:#E8DEF8;--onsec:#1D192B}
+:root[data-theme=dark]{--bg:#141218;--sc:#211F26;--sch:#2B2930;--on:#E6E0E9;--onv:#CAC4D0;--out:#49454F;--p:#D0BCFF;--onp:#381E72;--pc:#4F378B;--onpc:#EADDFF;--sec:#4A4458;--onsec:#E8DEF8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding:0 16px 110px;background:var(--bg);color:var(--on);font:400 16px/1.5 Roboto,system-ui,sans-serif;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.w{max-width:840px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;height:64px;margin:0 -16px 12px;padding:0 16px;background:var(--bg)}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pc);color:var(--onpc);font-weight:700}
+.bar .t{flex:1;font-size:22px;line-height:28px}
+.ib{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--onv);font-size:20px;cursor:pointer}
+.btn{position:relative;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px;border:1px solid transparent;border-radius:999px;background:var(--p);color:var(--onp);font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;cursor:pointer;overflow:hidden}
+.btn.t{background:var(--sec);color:var(--onsec)}
+.btn.o{background:none;border-color:var(--out);color:var(--p)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:hover:after,.ib:hover,.item:hover .ind{background-image:linear-gradient(color-mix(in srgb,currentColor 8%,transparent),color-mix(in srgb,currentColor 8%,transparent))}
+.btn:after{content:"";position:absolute;inset:0;pointer-events:none}
+.btn:active:after{background-image:linear-gradient(color-mix(in srgb,currentColor 12%,transparent),color-mix(in srgb,currentColor 12%,transparent))}
+.btn:hover:not(.t):not(.o){box-shadow:0 1px 3px 1px rgba(0,0,0,.15)}
+.page{display:none}.page.on{display:block}
+.hero{margin-bottom:12px;padding:32px 24px;border-radius:28px;background:var(--pc);color:var(--onpc)}
+.hero h1{margin-bottom:12px;font-size:clamp(34px,8vw,45px);line-height:1.15;font-weight:400}
+.hero p{max-width:480px;margin-bottom:24px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.news{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding:16px 20px;border-radius:16px;background:var(--sec);color:var(--onsec);font-weight:500}
+.news i{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--p);color:var(--onp);font-style:normal}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.soc .btn{min-height:48px}
+.card{border-radius:12px;background:var(--sc);overflow:hidden}
+.vid{display:block}
+.vid img{width:100%;display:block}
+.vid div{padding:16px}
+.vid small,.sub{display:block;color:var(--onv);font-size:14px}
+.vid b{display:block;font:400 22px/28px Roboto,sans-serif}
+h2{margin:8px 4px 20px;font:400 32px/40px Roboto,sans-serif}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.app{display:flex;flex-direction:column;padding:12px}
+.img{position:relative;aspect-ratio:16/10;margin-bottom:16px;border-radius:12px;background:var(--sch);overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:8px;background:var(--bg);color:var(--on);font:500 14px Roboto,sans-serif}
+.app h3{margin:0 8px 8px;font:400 22px/28px Roboto,sans-serif}
+.app p{flex:1;margin:0 8px 16px;color:var(--onv);font-size:14px;line-height:20px}
+.app p strong{color:var(--on);font-weight:500}
+.app .row{flex-direction:column;margin:0 8px 8px}
+.app .row .btn{width:100%}
+.app .note{flex:none;margin:0 8px 8px;font-size:12px;text-align:center}
+.acc{display:grid;gap:8px}
+details{border-radius:12px;background:var(--sc)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font:500 16px Roboto,sans-serif;cursor:pointer;list-style:none;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--sch)}
+summary:after{content:"";width:10px;height:10px;border:solid var(--onv);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details[open] summary:after{transform:rotate(225deg)}
+details ul{display:grid;gap:8px;padding:0 20px 18px 40px;color:var(--onv);font-size:14px;line-height:20px}
+details strong{color:var(--on);font-weight:500}
+.navbar{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;justify-content:center;height:80px;padding:12px 8px 16px;background:var(--sch)}
+.navbar .in{display:flex;width:min(480px,100%);gap:8px}
+.item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--onv);font:500 12px/16px Roboto,sans-serif;cursor:pointer}
+.ind{width:64px;height:32px;display:grid;place-items:center;border-radius:16px;transition:background-color .2s}
+.item svg{width:24px;height:24px;fill:currentColor}
+.item.on{color:var(--on)}
+.item.on .ind{background:var(--sec);color:var(--onsec)}
+@media(max-width:480px){.bar .t{font-size:18px}.bar>.btn{padding-inline:16px}.hero{padding:28px 20px}.news{gap:12px;padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes dd{from{opacity:0;transform:translateY(-6px)}}
+.page.on>:not(.apps):not(.acc),.page.on .apps>*,.page.on .acc>*{animation:up .6s cubic-bezier(.2,0,0,1) backwards}
+.page.on>:nth-child(2){animation-delay:.08s}.page.on>:nth-child(3){animation-delay:.16s}.page.on>:nth-child(4){animation-delay:.24s}.page.on>:nth-child(5){animation-delay:.32s}
+.page.on .apps>*,.page.on .acc>*{animation-delay:.1s}
+.page.on .apps>:nth-child(2),.page.on .acc>:nth-child(2){animation-delay:.2s}.page.on .acc>:nth-child(3){animation-delay:.3s}
+details[open] ul{animation:dd .3s ease}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+@keyframes mo{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;transform:rotate(0)}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:rotate(180deg)}}
+@keyframes ind{from{transform:scaleX(.35);opacity:.3}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes pl{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--p) 25%,transparent)}}
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero:before,.hero:after{content:"";position:absolute;background:var(--p);opacity:.16;animation:mo 10s ease-in-out infinite}
+.hero:before{right:-50px;top:-60px;width:220px;height:220px}
+.hero:after{left:-40px;bottom:-70px;width:150px;height:150px;animation-duration:13s;animation-direction:reverse}
+.item.on .ind{animation:ind .4s cubic-bezier(.2,0,0,1)}
+.item.on svg{animation:pop .4s}
+.news i{animation:pl 2.4s ease-in-out infinite}
+.card{transition:box-shadow .3s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1)}
+.card:hover{box-shadow:0 1px 3px 1px rgba(0,0,0,.2);transform:translateY(-3px)}
+.img img,.vid img{transition:transform .6s cubic-bezier(.2,0,0,1)}
+.card:hover .img img,.vid:hover img{transform:scale(1.06)}
+.btn,.ib,summary,.ind,.vid{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .6s cubic-bezier(.2,0,0,1) forwards;pointer-events:none}
+}
+</style>
 </head>
 <body>
-    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
-    <div class="container">
-        <header>
-            <div class="logo-area"><div class="logo-icon">F</div><span>Freliz Programs</span></div>
-            <a href="#" class="btn-primary" style="min-height:40px;padding:9px 14px">Поддержать</a>
-        </header>
-        <main>
-            <section id="page-home" class="page active">
-                <div class="hero-section">
-                    <h1 class="hero-title">Программы и проекты Freliz</h1>
-                    <p class="hero-desc">Скачивайте мои программы для Windows, узнавайте о новых проектах и следите за обновлениями.</p>
-                    <div class="hero-buttons">
-                        <a href="#" onclick="switchPage('page-programs', document.querySelectorAll('.nav-item')[1]); return false;" class="btn-primary">🚀 Мои программы</a>
-                        <a href="#" onclick="switchPage('page-updates', document.querySelectorAll('.nav-item')[2]); return false;" class="btn-secondary">📢 Обновления</a>
-                    </div>
-                </div>
-                <div class="news-card"><strong>🎉 MediaCloud — предполагаемый выход в марте 2027 года</strong></div>
-                <div class="social-row">
-                    <a href="https://t.me/NeDeVerL" target="_blank" rel="noopener" class="social-btn sb-tg">Telegram</a>
-                    <a href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener" class="social-btn sb-yt">YouTube</a>
-                </div>
-                <div class="video-block">
-                    <h4 style="text-align:center;color:var(--muted);margin-bottom:12px">Самое актуальное видео</h4>
-                    <a href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener" class="video-card">
-                        <img src="https://img.youtube.com/vi/QDnCx9ksGV4/maxresdefault.jpg" alt="Актуальное видео" class="video-thumb">
-                        <div class="video-caption">Смотреть актуальное видео</div>
-                    </a>
-                </div>
-            </section>
-
-            <section id="page-programs" class="page">
-                <h3 class="section-title">Мои программы</h3>
-                <div class="apps-grid">
-                    <article class="app-card">
-                        <div class="app-image-wrap"><img src="mediacloud.png" alt="MediaCloud" class="app-image" onerror="this.style.display='none'"><span class="app-tag">ПРИБЛ. МАРТ 2027</span></div>
-                        <h4>MediaCloud</h4>
-                        <p>Музыкальный офлайн-плеер с плейлистами, своими обложками, аватарками и удобной библиотекой треков.</p>
-                        <div class="app-buttons"><a href="#" class="btn-primary">📥 Скачать MediaCloud</a></div>
-                        <p class="release-note">Нет точной даты выхода — это предположение.</p>
-                    </article>
-
-                    <article class="app-card">
-                        <div class="app-image-wrap"><img src="32391.jpg" alt="Калькулятор Rust" class="app-image" onerror="this.style.display='none'"><span class="app-tag">RUST • WINDOWS</span></div>
-                        <h4>Калькулятор Rust</h4>
-                        <p>Настраиваемый калькулятор для Windows, переписанный на Rust. Автор переписки калькулятора: <strong>@FrelizNew</strong>. Исходный код, сборка и будущие релизы находятся в репозитории GitHub.</p>
-                        <div class="app-buttons">
-                            <a href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener" class="btn-primary">📥 Открыть для скачивания</a>
-                            <a href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener" class="btn-secondary">Посмотреть исходный код</a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section id="page-updates" class="page">
-                <h3 class="section-title">Обновления и требования</h3>
-                <div class="accordion-list">
-                    <article class="accord-item">
-                        <div class="accord-header" onclick="toggleAccordion(this)">Системные требования <span class="plus">+</span></div>
-                        <div class="accord-body"><ul><li><strong>Для запуска программ:</strong> Windows 10 1809 и выше.</li><li>Для NET-приложений может потребоваться .NET 8.</li><li>Для полного функционала MediaCloud рекомендуется Windows 11 22H2.</li></ul></div>
-                    </article>
-                    <article class="accord-item">
-                        <div class="accord-header" onclick="toggleAccordion(this)">MediaCloud — дата выхода <span class="plus">+</span></div>
-                        <div class="accord-body"><ul><li><strong>Предполагаемая дата выхода:</strong> март 2027 года.</li><li>Нет точной даты выхода — это предположения.</li></ul></div>
-                    </article>
-                    <article class="accord-item">
-                        <div class="accord-header" onclick="toggleAccordion(this)">Калькулятор Rust <span class="plus">+</span></div>
-                        <div class="accord-body"><ul><li>Автор переписки калькулятора: <strong>@FrelizNew</strong>.</li><li>Новая версия размещается в репозитории <strong>makoadderli-hue/calculator-rust</strong>.</li><li>Скачать готовую сборку можно будет из GitHub Releases после её публикации.</li></ul></div>
-                    </article>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <nav class="bottom-nav" aria-label="Основная навигация">
-        <button class="nav-item active" onclick="switchPage('page-home', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Главная</span></button>
-        <button class="nav-item" onclick="switchPage('page-programs', this)"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span>Программы</span></button>
-        <button class="nav-item" onclick="switchPage('page-updates', this)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>Обновления</span></button>
-    </nav>
-
-    <script>
-        function switchPage(pageId, navElement) {
-            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            navElement.classList.add('active');
-            window.scrollTo({ top:0, behavior:'smooth' });
-        }
-        function toggleAccordion(header) {
-            const body = header.nextElementSibling;
-            const plus = header.querySelector('.plus');
-            document.querySelectorAll('.accord-body').forEach(el => { if(el !== body && el.classList.contains('active')) { el.classList.remove('active'); el.previousElementSibling.querySelector('.plus').textContent='+'; } });
-            body.classList.toggle('active');
-            plus.textContent = body.classList.contains('active') ? '−' : '+';
-        }
-    </script>
+<div class="w">
+<header class="bar">
+<span class="logo" aria-hidden="true">F</span><span class="t">Freliz Programs</span>
+<button class="ib" id="th" type="button" aria-label="Сменить тему" title="Светлая / тёмная тема">◐</button>
+<a class="btn t" href="https://t.me/NeDeVerL" target="_blank" rel="noopener noreferrer">Связаться</a>
+</header>
+<main>
+<section id="page-home" class="page on" aria-labelledby="home-title">
+<div class="hero"><h1 id="home-title">Программы и проекты Freliz</h1><p>Скачивайте мои программы для Windows, узнавайте о новых проектах и следите за обновлениями.</p><div class="row"><a class="btn" href="#page-programs" data-go="page-programs">Мои программы</a><a class="btn o" href="#page-updates" data-go="page-updates" style="color:inherit;border-color:currentColor">Обновления</a></div></div>
+<div class="news"><i aria-hidden="true">i</i><span>Калькулятор Rust — релиз уже опубликован на GitHub.</span></div>
+<div class="soc"><a class="btn t" href="https://t.me/NeDeVerL" target="_blank" rel="noopener noreferrer">Telegram</a><a class="btn t" href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+<a class="card vid" href="https://youtu.be/QDnCx9ksGV4?si=S_3uEe_5G3_74T1n" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/QDnCx9ksGV4/maxresdefault.jpg" alt="Превью актуального видео"><div><small>Самое актуальное видео</small><b>Смотреть актуальное видео</b></div></a>
+</section>
+<section id="page-programs" class="page" aria-labelledby="programs-title">
+<h2 id="programs-title">Мои программы</h2>
+<div class="apps">
+<article class="card app"><div class="img"><img src="mediacloud.png" alt="MediaCloud" onerror="this.style.display='none'"><span class="chip">Приблизительно март 2027</span></div><h3>MediaCloud</h3><p>Музыкальный офлайн-плеер с плейлистами, своими обложками, аватарками и удобной библиотекой треков.</p><div class="row"><button class="btn" type="button" disabled title="Ссылка на загрузку появится после публикации">Скоро</button></div><p class="note">Нет точной даты выхода — это предположение.</p></article>
+<article class="card app"><div class="img"><img src="32391.jpg" alt="Калькулятор Rust" onerror="this.style.display='none'"><span class="chip">Rust, Windows</span></div><h3>Калькулятор Rust</h3><p>Настраиваемый калькулятор для Windows, переписанный на Rust. Автор переработки калькулятора: <strong>@FrelizNew</strong>. Исходный код и релизы опубликованы на GitHub.</p><div class="row"><a class="btn" href="https://github.com/makoadderli-hue/calculator-rust/releases/latest" target="_blank" rel="noopener noreferrer">Скачать последнюю версию</a><a class="btn o" href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener noreferrer">Посмотреть исходный код</a></div></article>
+</div>
+</section>
+<section id="page-updates" class="page" aria-labelledby="updates-title">
+<h2 id="updates-title">Обновления и требования</h2>
+<div class="acc">
+<details name="updates"><summary>Системные требования</summary><ul><li><strong>Для запуска программ:</strong> Windows 10 1809 и выше.</li><li>Для .NET-приложений может потребоваться .NET 8.</li><li>Для полного функционала MediaCloud рекомендуется Windows 11 22H2.</li></ul></details>
+<details name="updates"><summary>MediaCloud — дата выхода</summary><ul><li><strong>Предполагаемая дата выхода:</strong> март 2027 года.</li><li>Точная дата выхода пока не объявлена.</li></ul></details>
+<details name="updates"><summary>Калькулятор Rust</summary><ul><li>Автор переработки калькулятора: <strong>@FrelizNew</strong>.</li><li>Исходный код и новые версии размещаются в репозитории <a href="https://github.com/makoadderli-hue/calculator-rust" target="_blank" rel="noopener noreferrer"><strong>makoadderli-hue/calculator-rust</strong></a>.</li><li>Готовая сборка доступна в <a href="https://github.com/makoadderli-hue/calculator-rust/releases/latest" target="_blank" rel="noopener noreferrer"><strong>GitHub Releases</strong></a>.</li></ul></details>
+</div>
+</section>
+</main>
+</div>
+<nav class="navbar" aria-label="Основная навигация"><div class="in">
+<button class="item on" type="button" data-go="page-home" aria-current="page"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>Главная</button>
+<button class="item" type="button" data-go="page-programs"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg></span>Программы</button>
+<button class="item" type="button" data-go="page-updates"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg></span>Обновления</button>
+</div></nav>
+<script>
+const root=document.documentElement,themeMeta=document.querySelector('meta[name="theme-color"]'),themeButton=document.getElementById('th'),systemTheme=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(theme){root.dataset.theme=theme;themeMeta.content=getComputedStyle(root).getPropertyValue('--bg').trim()}
+applyTheme(root.dataset.theme||'light');
+themeButton.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';switchTheme(next);try{localStorage.setItem('t',next)}catch(e){}});
+systemTheme.addEventListener?.('change',event=>{try{if(localStorage.getItem('t'))return}catch(e){}applyTheme(event.matches?'dark':'light')});
+function switchTheme(theme){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced||!document.startViewTransition){applyTheme(theme);return}themeButton.animate({transform:['rotate(0)','rotate(360deg)']},{duration:600,easing:'cubic-bezier(.2,0,0,1)'});const box=themeButton.getBoundingClientRect(),x=box.left+box.width/2,y=box.top+box.height/2,radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(()=>applyTheme(theme)).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${radius}px at ${x}px ${y}px)`]},{duration:650,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}))}
+function showPage(id,updateHistory=true){const page=document.getElementById(id);if(!page)return;document.querySelectorAll('.page').forEach(section=>section.classList.toggle('on',section===page));document.querySelectorAll('.item').forEach(button=>{const active=button.dataset.go===id;button.classList.toggle('on',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});if(updateHistory)history.pushState({page:id},'',`#${id}`);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+document.addEventListener('click',event=>{const control=event.target.closest('[data-go]');if(!control)return;event.preventDefault();showPage(control.dataset.go)});
+window.addEventListener('popstate',()=>{const id=location.hash.slice(1);showPage(document.getElementById(id)?.classList.contains('page')?id:'page-home',false)});
+if(location.hash&&document.getElementById(location.hash.slice(1))?.classList.contains('page'))showPage(location.hash.slice(1),false);
+document.addEventListener('pointerdown',event=>{const target=event.target.closest('.btn,.ib,summary,.ind,.vid');if(!target||target.matches(':disabled'))return;const box=target.getBoundingClientRect(),size=Math.max(box.width,box.height)*2,ripple=document.createElement('span');ripple.className='rip';ripple.style.cssText=`width:${size}px;height:${size}px;left:${event.clientX-box.left-size/2}px;top:${event.clientY-box.top-size/2}px`;target.appendChild(ripple);ripple.addEventListener('animationend',()=>ripple.remove(),{once:true})});
+</script>
 </body>
 </html>
